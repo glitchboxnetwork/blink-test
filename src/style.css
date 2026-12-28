@@ -1,0 +1,140 @@
+/* The look comes from the optician's: a letter chart for the headline, and the red and green
+   panels of the duochrome test for right and wrong. */
+:root {
+  --paper: #fff;
+  --ink: #111;
+  --soft: #5b5f63;
+  --line: #d5d8da;
+  --red: #e2382d;
+  --green: #1e9e5a;
+  --amber: #f2b632;
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+ul { list-style: none; }
+h1, .name { font-stretch: 125%; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3.2rem); }
+h1:focus { outline: none; }
+h2 { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.top, main { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.top { padding-block: 1.25rem; }
+.name { font-size: 1.05rem; text-decoration: none; letter-spacing: 0; }
+main { padding-block: 1rem 5rem; }
+
+.button, .plain { font: inherit; cursor: pointer; }
+.button {
+  display: inline-block; padding: 0.7rem 1.3rem; border: 0; background: var(--ink); color: var(--paper);
+  font-weight: 650; text-decoration: none; white-space: nowrap;
+}
+.button:hover { background: #333; }
+.button:disabled { background: var(--line); color: var(--soft); cursor: default; }
+.button.big { font-size: 1.25rem; padding: 1rem 2rem; }
+.plain { background: none; border: 0; padding: 0.7rem 0; text-decoration: underline; text-underline-offset: 0.2em; color: inherit; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.problem { color: #b3231a; font-weight: 600; min-height: 1.5em; }
+.wait { padding-block: 20vh; text-align: center; color: var(--soft); }
+
+/* Home */
+.home { display: grid; justify-items: center; gap: 2rem; }
+.chart { text-align: center; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.16; padding-block: 1rem 0.5rem; }
+.chart span { display: block; }
+.chart span:nth-child(1) { font-size: clamp(5rem, 21vw, 12.5rem); line-height: 0.92; }
+.chart span:nth-child(2) { font-size: clamp(2.6rem, 10.5vw, 6rem); }
+.chart span:nth-child(3) { font-size: clamp(1.5rem, 5.6vw, 3.1rem); }
+.chart span:nth-child(4) { font-size: clamp(0.95rem, 3.3vw, 1.7rem); }
+.chart span:nth-child(5) { font-size: clamp(0.72rem, 2.2vw, 1rem); }
+.ask { width: min(620px, 100%); }
+.ask > label { font-weight: 650; }
+.address { display: flex; margin-top: 0.4rem; border: 3px solid var(--ink); }
+.address:focus-within { outline: 3px solid var(--green); outline-offset: 3px; }
+.address input { flex: 1; min-width: 0; border: 0; padding: 0.9rem 1rem; font: inherit; font-size: 1.15rem; background: none; }
+.address input:focus { outline: none; }
+.choice { display: flex; gap: 1.5rem; }
+.choice legend { float: left; font-weight: 650; margin-right: 1.5rem; }
+.choice label { display: flex; align-items: center; gap: 0.45rem; }
+.choice input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; margin: 0; }
+.how { width: min(620px, 100%); display: grid; gap: 1rem; }
+
+.notice, .ready { display: grid; justify-items: start; gap: 1.25rem; padding-block: 14vh; max-width: 44rem; }
+.developing { width: min(100%, 26rem); height: 8px; background: linear-gradient(90deg, var(--red) 50%, var(--green) 50%); animation: develop 1.6s ease-in-out infinite alternate; transform-origin: left; }
+@keyframes develop { from { transform: scaleX(0.08); } }
+
+/* Looking */
+.frame { position: relative; overflow: hidden; border: 1px solid var(--line); background: #eee; }
+.frame img { display: block; width: 100%; height: auto; }
+.frame.phone { max-width: 390px; }
+.stage { display: grid; justify-items: center; gap: 1rem; }
+.stage .frame.desktop { width: min(100%, (100dvh - 11rem) * 1.6); }
+.stage .frame.phone { width: min(100%, (100dvh - 11rem) * 0.5); }
+.at-looking .frame, .at-where .frame { min-width: min(100%, 280px); }
+.lid { position: absolute; left: -15%; width: 130%; height: 62%; background: var(--ink); pointer-events: none; }
+.upper { top: 0; border-radius: 0 0 50% 50% / 0 0 24% 24%; animation: lid-up 5s both; }
+.lower { bottom: 0; border-radius: 50% 50% 0 0 / 24% 24% 0 0; animation: lid-down 5s both; }
+@keyframes lid-up { 0% { transform: none; } 6%, 95% { transform: translateY(-101%); } 100% { transform: none; } }
+@keyframes lid-down { 0% { transform: none; } 6%, 95% { transform: translateY(101%); } 100% { transform: none; } }
+.clock { width: 100%; max-width: 40rem; height: 8px; background: var(--ink); animation: clock linear both; transform-origin: left; }
+@keyframes clock { to { transform: scaleX(0); } }
+.blurred { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: crosshair; }
+.blurred img { filter: blur(12px); transform: scale(1.02); }
+
+.questions { display: grid; gap: 1.75rem; max-width: 34rem; padding-block: 8vh; justify-items: start; }
+.questions > label, .questions fieldset { display: grid; gap: 0.6rem; width: 100%; }
+.questions legend { font-weight: 650; margin-bottom: 0.6rem; }
+.questions input { width: 100%; font: inherit; font-size: 1.1rem; padding: 0.7rem 0.9rem; border: 2px solid var(--ink); background: var(--paper); }
+
+.truth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: start; padding-block: 3vh; }
+.truth h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); overflow-wrap: anywhere; }
+.truth dl { margin-block: 1.5rem 2rem; }
+.truth dt { color: var(--soft); }
+.truth dd { font-size: 1.15rem; margin-bottom: 1rem; }
+.verdicts { display: flex; margin-top: 0.8rem; }
+.verdicts button { flex: 1; font: inherit; font-size: 1.2rem; font-weight: 750; padding: 1.3rem 0.5rem; border: 0; color: var(--ink); cursor: pointer; }
+.verdicts button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.yes { background: var(--green); }
+.partly { background: var(--amber); }
+.no { background: var(--red); }
+
+/* Results */
+.results { display: grid; gap: 3rem; }
+.score { display: grid; gap: 1.25rem; padding-top: 1rem; }
+.score h1 { overflow-wrap: anywhere; }
+.bar { display: flex; }
+.bar div { flex-basis: 0; min-width: max-content; padding: 0.9rem 1rem; font-weight: 700; transition: flex-grow 0.5s; }
+.now { min-height: 1.5em; font-weight: 600; }
+.share { border-block: 3px solid var(--ink); padding-block: 1.25rem; display: grid; gap: 0.75rem; }
+.share code { font: inherit; font-size: 1.1rem; overflow-wrap: anywhere; }
+.share p { min-height: 1.5em; overflow-wrap: anywhere; }
+.seen { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.seen h2 { margin-bottom: 0.8rem; }
+.seen .words { margin-bottom: 2.5rem; }
+.tap { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 5px solid var(--ink); box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; animation: land 0.35s ease-out; }
+@keyframes land { from { transform: scale(2.6); opacity: 0; } }
+.words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.1rem; }
+.words li { font-weight: 750; font-stretch: 110%; line-height: 1.25; overflow-wrap: anywhere; }
+.words small { font-size: 0.9rem; font-weight: 500; font-stretch: 100%; color: var(--soft); }
+.guesses { margin-top: 0.6rem; }
+.guesses li { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 0.8rem; border-top: 1px solid var(--line); }
+.guesses span { overflow-wrap: anywhere; }
+.guesses b { flex: none; align-self: start; padding: 0.1rem 0.6rem; font-size: 0.9rem; }
+.guesses .unmarked { color: var(--soft); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .truth, .seen { grid-template-columns: minmax(0, 1fr); }
+  .address { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lid, .tap, .developing { animation: none; }
+  .lid { display: none; }
+  .bar div { transition: none; }
+}
