@@ -61,11 +61,13 @@ await cdp.send("Page.startScreencast", { format: "jpeg", quality: 90, maxWidth: 
 
 await caption("People decide what a website is in about five seconds.");
 await wait(4000);
-await caption("Paste any address. Firecrawl opens it, takes the picture and reads what it says.");
+await caption("Paste an address. Firecrawl takes the picture and reads what it says. (Wait shortened.)");
 await type(owner.locator("#address"), website);
 await wait(700);
 await owner.getByRole("button", { name: "Make a test" }).click();
+const asked = Date.now() / 1000;
 await owner.locator(".share").waitFor({ timeout: 90000 });
+const ready = Date.now() / 1000;
 await wait(1500);
 await caption("You get a link to send to people who have never seen the site.");
 await wait(3500);
@@ -101,7 +103,7 @@ await stage.evaluate(() => document.body.classList.remove("split"));
 await caption("More people look, and the page keeps up. (Demo answers, typed by us.)");
 const others = [
   { purpose: "Someone who makes apps", things: ["big letters", "colours"], x: 0.6, y: 0.5, verdict: "partly" },
-  { purpose: "A design studio", things: ["a name", "dark picture"], x: 0.35, y: 0.3, verdict: "yes" },
+  { purpose: "A design studio", things: ["a name", "a photo"], x: 0.35, y: 0.3, verdict: "yes" },
 ];
 await Promise.all(
   others.map(async (person) => {
@@ -131,8 +133,14 @@ const end = Date.now() / 1000;
 await browser.close();
 
 // Chrome only sends a picture when something changes, so each one is held until the next.
+// The wait for Firecrawl is squeezed into two seconds.
+const squeeze = Math.min(1, 2 / (ready - asked));
+const onScreen = (from, to) => {
+  const waiting = Math.max(0, Math.min(to, ready) - Math.max(from, asked));
+  return Math.max(0.001, to - from - waiting * (1 - squeeze)).toFixed(4);
+};
 const list = shots
-  .map((shot, i) => `file '${shot.file.replaceAll("\\", "/")}'\nduration ${Math.max(0.001, (shots[i + 1]?.at ?? end) - shot.at).toFixed(4)}`)
+  .map((shot, i) => `file '${shot.file.replaceAll("\\", "/")}'\nduration ${onScreen(shot.at, shots[i + 1]?.at ?? end)}`)
   .join("\n");
 writeFileSync(join(frames, "list.txt"), `${list}\nfile '${shots.at(-1).file.replaceAll("\\", "/")}'\n`);
 execFileSync(
