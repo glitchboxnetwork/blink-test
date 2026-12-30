@@ -11,6 +11,7 @@
 import type * as capture from "../capture.js";
 import type * as limits from "../limits.js";
 import type * as looks from "../looks.js";
+import type * as summary from "../summary.js";
 import type * as tests from "../tests.js";
 import type * as url from "../url.js";
 
@@ -24,6 +25,7 @@ declare const fullApi: ApiFromModules<{
   capture: typeof capture;
   limits: typeof limits;
   looks: typeof looks;
+  summary: typeof summary;
   tests: typeof tests;
   url: typeof url;
 }>;
