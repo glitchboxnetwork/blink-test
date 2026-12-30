@@ -7,6 +7,8 @@ person sees the picture for five seconds. Then it closes, and they say where the
 what the site was for and what they remember. Only after that do they see what the site says it is,
 and they mark their own guess: yes, partly or no. You watch the answers arrive live.
 
+**Try it:** https://moonlit-canary-987.convex.site
+
 Made for [Build Break](https://buildbreak.sh) with Convex and Firecrawl.
 
 ## How it uses Convex
