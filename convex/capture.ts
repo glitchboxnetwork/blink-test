@@ -5,6 +5,7 @@ import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import { internalAction } from "./_generated/server";
 import { device } from "./schema";
+import { shorten } from "./summary";
 
 const VIEWPORT = {
   desktop: { width: 1280, height: 800 },
@@ -50,7 +51,7 @@ export const takePicture = internalAction({
         throw new Error("The screenshot wasn't a usable picture");
       }
       const imageId = await ctx.storage.store(blob);
-      const summary = (page.summary ?? page.metadata?.description)?.trim().slice(0, 600);
+      const summary = shorten(page.summary ?? page.metadata?.description ?? "");
       await ctx.runMutation(internal.tests.savePicture, {
         testId,
         imageId,

@@ -71,6 +71,7 @@ export function Home() {
             </label>
           ))}
         </fieldset>
+        <p className="hint">Choose Phone if people will open your link on their phones.</p>
       </form>
 
       <div className="how">
