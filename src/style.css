@@ -63,6 +63,7 @@ main { padding-block: 1rem 5rem; }
 .choice legend { float: left; font-weight: 650; margin-right: 1.5rem; }
 .choice label { display: flex; align-items: center; gap: 0.45rem; }
 .choice input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; margin: 0; }
+.hint { margin-top: 0.6rem; color: var(--soft); }
 .how { width: min(620px, 100%); display: grid; gap: 1rem; }
 
 .notice, .ready { display: grid; justify-items: start; gap: 1.25rem; padding-block: 14vh; max-width: 44rem; }
@@ -117,7 +118,7 @@ main { padding-block: 1rem 5rem; }
 .share p { min-height: 1.5em; overflow-wrap: anywhere; }
 .seen { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 .seen h2 { margin-bottom: 0.8rem; }
-.seen .words { margin-bottom: 2.5rem; }
+.seen .words + h2, .seen p + h2 { margin-top: 2.5rem; }
 .tap { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 5px solid var(--ink); box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; animation: land 0.35s ease-out; }
 @keyframes land { from { transform: scale(2.6); opacity: 0; } }
 .words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.1rem; }

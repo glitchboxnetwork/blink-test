@@ -40,7 +40,13 @@ export function Results({ slug }: { slug: string }) {
       <section className="score">
         <h1>
           {marked.length === 0 ? (
-            "Nobody has looked yet"
+            test.answers.length > 0 ? (
+              "The first answer is in"
+            ) : test.lookingNow > 0 ? (
+              "Someone is looking"
+            ) : (
+              "Nobody has looked yet"
+            )
           ) : (
             <>
               {count("yes")} of {marked.length} understood {test.host}
